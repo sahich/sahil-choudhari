@@ -1,0 +1,70 @@
+books = {
+    "Book A": 5,
+    "Book B": 0,
+    "Book C": 3,
+    "Book D": 8,
+    "Book E": 8,
+    "Book F": 1
+}
+
+members = [2, 0, 5, 1, 3, 0, 0, 4]
+
+def compute_average(borrow_list):
+    total = 0
+    count = 0
+    for value in borrow_list:
+        total += value
+        count += 1
+    if count == 0:
+        return 0
+    return total / count
+
+def find_highest_lowest(borrow_dict):
+    max_book = None
+    min_book = None
+    max_count = -1
+    min_count = 9999999
+    for book in borrow_dict:
+        count = borrow_dict[book]
+        if count > max_count:
+            max_count = count
+            max_book = book
+        if count < min_count:
+            min_count = count
+            min_book = book
+    return max_book, max_count, min_book, min_count
+
+def count_non_borrowers(borrow_list):
+    zero_count = 0
+    for value in borrow_list:
+        if value == 0:
+            zero_count += 1
+    return zero_count
+
+def most_frequent_book(borrow_dict):
+    freq = {}
+    for book in borrow_dict:
+        count = borrow_dict[book]
+        if count not in freq:
+            freq[count] = 1
+        else:
+            freq[count] += 1
+    max_freq = -1
+    mode_count = None
+    for count in freq:
+        if freq[count] > max_freq:
+            max_freq = freq[count]
+            mode_count = count
+    mode_books = []
+    for book in borrow_dict:
+        if borrow_dict[book] == mode_count:
+            mode_books += [book]
+    return mode_books, mode_count
+
+print("Average books borrowed per member:", compute_average(members))
+high_book, high_count, low_book, low_count = find_highest_lowest(books)
+print("Highest borrowed book:", high_book, "(", high_count, "times)")
+print("Lowest borrowed book:", low_book, "(", low_count, "times)")
+print("Number of members who borrowed 0 books:", count_non_borrowers(members))
+mode_books, mode_count = most_frequent_book(books)
+print("Most frequently borrowed book(s) (borrowed", mode_count, "times):", mode_books)
